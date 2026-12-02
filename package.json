@@ -1,0 +1,87 @@
+{
+  "name": "lynx-yts",
+  "version": "1.0.0",
+  "description": "YouTube search + InnerTube client in one TypeScript module. A merged fork of yt-search and YouTube.js, maintained by Lynx decode.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./search": {
+      "types": "./dist/search/index.d.ts",
+      "default": "./dist/search/index.js"
+    },
+    "./innertube": {
+      "types": "./dist/innertube/platform/node.d.ts",
+      "default": "./dist/innertube/platform/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "lynx-yts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "third_party",
+    "CONTRIBUTORS.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.0.0",
+    "fflate": "^0.8.2",
+    "meriyah": "^7.3.1"
+  },
+  "devDependencies": {
+    "@types/estree": "^1.0.6",
+    "@types/node": "^26.6.2",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.0",
+    "typescript": "^6.0.3"
+  },
+  "keywords": [
+    "youtube",
+    "youtube-search",
+    "yt-search",
+    "innertube",
+    "youtubei",
+    "youtube.js",
+    "typescript",
+    "whatsapp-bot",
+    "yts",
+    "lynx-yts"
+  ],
+  "author": "Lynx decode (https://github.com/Lynxcode-id)",
+  "contributors": [
+    "talmobi <talmo.christian@gmail.com> (https://github.com/talmobi) — yt-search",
+    "LuanRT (https://github.com/LuanRT) — YouTube.js",
+    "Wykerd (https://github.com/wykerd/) — YouTube.js",
+    "MasterOfBob777 (https://github.com/MasterOfBob777) — YouTube.js",
+    "patrickkfkan (https://github.com/patrickkfkan) — YouTube.js",
+    "akkadaska (https://github.com/akkadaska) — YouTube.js",
+    "Absidue (https://github.com/absidue) — YouTube.js"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/Lynxcode-id/lynx-yts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lynxcode-id/lynx-yts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lynxcode-id/lynx-yts/issues"
+  }
+}
